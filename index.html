@@ -1,106 +1,334 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DecaFlow</title>
-    
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
-    
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
-            color: #111111;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-        }
-        
-        .logo-container {
-            max-width: 552px;
-            width: 85%;
-            margin-bottom: 36px;
-        }
-
-        .logo-image {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .profile-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .name {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            color: #0f172a;
-            margin: 0 0 6px 0;
-        }
-
-        /* 하단 여백을 2px로 좁혀 이메일과 밀착 */
-        .title {
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            color: #64748b;
-            text-transform: uppercase;
-            margin: 0 0 2px 0;
-        }
-
-        .email-link {
-            font-size: 0.95rem;
-            font-weight: 500;
-            letter-spacing: -0.01em;
-            color: #2563eb;
-            text-decoration: none;
-            padding: 2px 8px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .email-link:hover {
-            color: #1d4ed8;
-            background-color: #f1f5f9;
-            text-decoration: underline;
-        }
-
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DecaFlow는 기존 프로그램의 유지보수, 서버 관리, IT 기술 지원을 함께 고민하는 기술 파트너입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <title>DecaFlow | 프로그램 유지보수 · 서버 관리</title>
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #111317;
+      --muted: #5b626a;
+      --subtle: #777f87;
+      --line: #e4e7e9;
+      --surface: #f7f8f8;
+      --white: #fff;
+      --accent: #1f795f;
+      --accent-soft: #e6f4ec;
+      --max: 1160px;
+      --gutter: clamp(20px, 4vw, 48px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    h1,h2,h3,p { margin: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: min(calc(100% - 2 * var(--gutter)), var(--max)); margin-inline: auto; }
+    .skip { position: fixed; z-index: 10; left: 16px; top: -70px; padding: 10px 16px; background: var(--ink); color: white; border-radius: 8px; }
+    .skip:focus { top: 12px; }
+    .site-header { position: sticky; top: 0; z-index: 5; background: var(--white); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 25px; font-weight: 750; letter-spacing: -.065em; white-space: nowrap; }
+    .brand-dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; transform: rotate(-12deg); }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav a:hover, .text-link:hover { color: var(--ink); }
+    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px; font-weight: 700; font-size: 14px; border: 1px solid transparent; border-radius: 7px; line-height: 1.35; transition: background .15s ease, border-color .15s ease; }
+    .btn-dark { background: var(--ink); color: white; }
+    .btn-dark:hover { background: #353a3d; }
+    .btn-light { background: var(--white); color: var(--ink); border-color: #d5d9db; }
+    .btn-light:hover { background: var(--surface); border-color: #aab1b6; }
+    .btn-small { min-height: 40px; padding: 9px 15px; font-size: 13px; }
+    .arrow { font-size: 18px; line-height: 1; }
+    .hero { border-bottom: 1px solid var(--line); overflow: hidden; }
+    .hero-grid { min-height: 580px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 64px; padding-block: 77px 82px; }
+    .kicker { color: var(--accent); font-size: 13px; font-weight: 750; display: flex; align-items: center; gap: 9px; margin-bottom: 22px; }
+    .kicker::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+    h1 { font-size: clamp(39px, 5vw, 66px); font-weight: 770; letter-spacing: -.075em; line-height: 1.16; }
+    h1 span { display: block; }
+    .hero-desc { margin-top: 25px; color: var(--muted); line-height: 1.85; font-size: clamp(16px, 1.6vw, 18px); max-width: 545px; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 31px; }
+    .visual { min-width: 0; position: relative; padding: 25px; border: 1px solid var(--line); border-radius: 13px; background-color: #f7f8f7; background-image: linear-gradient(#e7ebe9 1px, transparent 1px), linear-gradient(90deg,#e7ebe9 1px, transparent 1px); background-size: 22px 22px; }
+    .panel { border: 1px solid #dfe4e1; background: white; border-radius: 10px; box-shadow: 0 15px 36px rgba(17,19,23,.07); overflow: hidden; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    .panel-head strong { font-size: 13px; letter-spacing: -.02em; }
+    .panel-head small { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent); font-weight: 700; }
+    .panel-head small::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .panel-body { padding: 20px 18px 18px; }
+    .flow-node { display: flex; align-items: center; gap: 13px; padding: 13px 12px; border: 1px solid var(--line); border-radius: 7px; background: white; min-width: 0; }
+    .flow-node .node-icon { flex: 0 0 34px; height: 34px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font: 700 12px ui-monospace, Consolas, monospace; color: var(--ink); }
+    .node-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+    .node-copy strong { font-size: 13px; }
+    .node-copy small { font-size: 11px; color: var(--subtle); }
+    .node-tag { font-size: 10px; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .connector { position: relative; display: block; height: 19px; margin-left: 29px; border-left: 1px solid #cbd4d0; }
+    .connector::after { content: ""; position: absolute; bottom: 1px; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: #93a39b; }
+    .flow-node.last { border-color: #bcd8cb; background: #f6faf8; }
+    .flow-node.last .node-icon { color: var(--accent); background: var(--accent-soft); border-color: #c3ded0; }
+    .panel-foot { margin-top: 17px; padding-top: 13px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
+    .panel-foot strong { color: var(--ink); font-weight: 700; }
+    .section { padding-block: 100px; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 32px; align-items: end; margin-bottom: 36px; }
+    .eyebrow { color: var(--accent); font-size: 13px; font-weight: 750; letter-spacing: -.01em; margin-bottom: 10px; }
+    h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 750; letter-spacing: -.065em; line-height: 1.23; }
+    .section-intro { font-size: 15px; color: var(--muted); line-height: 1.8; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .service { min-width: 0; padding: 29px 26px 27px; border-right: 1px solid var(--line); background: linear-gradient(180deg,#fff,#fafbfa); }
+    .service:last-child { border-right: 0; }
+    .service-icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; font: 700 16px ui-monospace, Consolas, monospace; color: var(--accent); background: white; margin-bottom: 24px; }
+    .service h3 { font-size: 21px; font-weight: 750; letter-spacing: -.035em; margin-bottom: 8px; }
+    .service p { color: var(--muted); font-size: 14px; line-height: 1.75; min-height: 74px; }
+    .service ul { margin: 18px 0 0; padding: 17px 0 0; border-top: 1px solid var(--line); list-style: none; display: grid; gap: 9px; }
+    .service li { display: flex; align-items: baseline; gap: 9px; font-size: 13px; color: var(--ink); }
+    .service li::before { content: "·"; font-size: 18px; color: var(--accent); line-height: 1; }
+    .process-section { background: var(--surface); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: white; }
+    .step { padding: 24px; border-right: 1px solid var(--line); }
+    .step:last-child { border-right: 0; }
+    .step-index { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid #d5ddd8; border-radius: 50%; color: var(--accent); font-size: 12px; font-weight: 750; margin-bottom: 22px; }
+    .step h3 { font-size: 18px; line-height: 1.35; letter-spacing: -.035em; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .faq-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 64px; align-items: start; }
+    .faq-grid .section-intro { margin-top: 16px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 650; padding: 20px 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--subtle); font-weight: 400; }
+    details[open] summary::after { content: "−"; color: var(--accent); }
+    details p { color: var(--muted); font-size: 14px; padding: 0 34px 21px 0; line-height: 1.85; }
+    .contact-section { padding-block: 72px; }
+    .contact-panel { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 49px; padding: 46px; border: 1px solid #29332e; border-radius: 12px; color: white; background: #151d19; }
+    .contact-panel .eyebrow { color: #91c6ad; }
+    .contact-panel h2 { color: white; font-size: clamp(29px, 3.2vw, 41px); }
+    .contact-panel .section-intro { color: #c1cdc6; margin-top: 16px; }
+    .contact-actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-actions .btn-light { border-color: white; }
+    .contact-profile { min-width: 0; align-self: center; padding: 22px; border: 1px solid #3b4740; background: #202923; border-radius: 9px; }
+    .profile-top { display: flex; align-items: center; gap: 17px; }
+    .profile-logo { width: 91px; flex-shrink: 0; padding: 6px; border-radius: 8px; background: white; border: 1px solid #d9dfdc; }
+    .name { font-size: 2rem; font-weight: 700; line-height: 1.25; letter-spacing: -.04em; }
+    .role { color: #b6c6bc; font-size: 10px; font-weight: 650; letter-spacing: .055em; margin-top: 5px; }
+    .email-link { display: block; margin-top: 17px; padding-top: 14px; border-top: 1px solid #3b4740; color: #e8f4ed; font-size: 15px; overflow-wrap: anywhere; }
+    .email-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .footer { border-top: 1px solid var(--line); padding-block: 24px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--subtle); font-size: 12px; }
+    .footer-inner .brand { color: var(--ink); font-size: 21px; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a:hover { color: var(--ink); }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 30px; min-height: auto; padding-block: 64px; }
+      h1 { font-size: clamp(36px, 5.2vw, 54px); }
+      .visual { padding: 17px; }
+      .panel-body { padding: 17px 13px; }
+      .section { padding-block: 74px; }
+      .service { padding: 23px 20px; }
+      .step { padding: 20px; }
+      .contact-panel { padding: 36px; gap: 26px; }
+      .profile-top { gap: 12px; }
+      .profile-logo { width: 68px; }
+    }
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 118px; }
+      .header-inner { flex-wrap: wrap; min-height: auto; gap: 9px 12px; padding-block: 12px 10px; }
+      .header-inner .brand { font-size: 23px; }
+      .nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; font-size: 13px; padding: 8px 2px 0; border-top: 1px solid var(--line); }
+      .header-inner .btn-small { margin-left: auto; min-height: 37px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; padding-block: 48px 43px; }
+      h1 { font-size: clamp(35px, 7.8vw, 52px); }
+      .hero-desc { font-size: 16px; margin-top: 20px; }
+      .hero-actions { margin-top: 24px; }
+      .visual { max-width: 440px; width: 100%; margin-inline: auto; padding: 19px; }
+      .section { padding-block: 55px; }
+      .section-head { display: block; margin-bottom: 25px; }
+      .section-intro { margin-top: 13px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service { border-right: 0; border-bottom: 1px solid var(--line); padding: 23px; }
+      .service:last-child { border-bottom: 0; }
+      .service-icon { margin-bottom: 16px; }
+      .service p { min-height: 0; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .step:nth-child(2) { border-right: 0; }
+      .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .step-index { margin-bottom: 15px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 29px; }
+      .contact-section { padding-block: 45px; }
+      .contact-panel { grid-template-columns: 1fr; padding: 25px; gap: 27px; }
+      .contact-panel .section-intro { margin-top: 12px; }
+      .contact-actions { margin-top: 19px; }
+      .contact-profile { padding: 18px; }
+      .footer-links { gap: 16px; }
+    }
+    @media (max-width: 360px) {
+      .node-tag { display: none; }
+      .visual { padding: 13px; }
+      .hero-actions .btn { width: 100%; }
+      .step { padding: 15px; }
+      .contact-panel { padding: 19px; }
+      .profile-logo { width: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
-<body>
-
-    <div class="container">
-        <!-- 중앙 로고 -->
-        <div class="logo-container">
-            <img src="./decaflow-logo.webp" width="600" height="592" alt="DecaFlow Logo" class="logo-image">
-        </div>
-
-        <!-- 하단 정보 블록 -->
-        <div class="profile-card">
-            <h1 class="name">Mark Lee</h1>
-            <p class="title">IT SUPPORT & SERVER ENGINEER</p>
-            <a href="mailto:mark.lee@decaflow.co.kr" class="email-link">mark.lee@decaflow.co.kr</a>
-        </div>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="DecaFlow 홈">decaflow<span class="brand-dot" aria-hidden="true"></span></a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="#services">서비스</a>
+        <a href="#process">진행 절차</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="btn btn-dark btn-small" href="#contact">문의하기 <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">프로그램 유지보수 · 서버 관리</p>
+          <h1 id="hero-title"><span>시스템은 안정적으로.</span><span>비즈니스는 앞으로.</span></h1>
+          <p class="hero-desc">기존 프로그램에서 발생하는 오류부터 서버 운영 문제까지. 복잡한 IT 문제를 정리하고, 필요한 개선을 함께 찾아갑니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#contact">유지보수 문의 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-light" href="#services">서비스 살펴보기 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><strong>기술 지원 흐름</strong><small>업무 예시</small></div>
+            <div class="panel-body">
+              <div class="flow-node">
+                <span class="node-icon" aria-hidden="true">&gt;_</span>
+                <div class="node-copy"><strong>프로그램</strong><small>오류 · 기능 · 환경</small></div>
+                <span class="node-tag">진단</span>
+              </div>
+              <span class="connector" aria-hidden="true"></span>
+              <div class="flow-node">
+                <span class="node-icon" aria-hidden="true">::</span>
+                <div class="node-copy"><strong>서버 · 시스템</strong><small>로그 · 설정 · 연결</small></div>
+                <span class="node-tag">개선</span>
+              </div>
+              <span class="connector" aria-hidden="true"></span>
+              <div class="flow-node last">
+                <span class="node-icon" aria-hidden="true">✓</span>
+                <div class="node-copy"><strong>운영 환경</strong><small>변경 확인 · 지속 관리</small></div>
+                <span class="node-tag">검증</span>
+              </div>
+              <div class="panel-foot"><span>DecaFlow</span><strong>문제 파악 → 해결 → 확인</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">서비스</p><h2 id="services-title">필요한 기술 지원을,<br>한곳에서.</h2></div>
+          <p class="section-intro">새로 개발하는 것만이 답은 아닙니다. 현재 운영 중인 프로그램과 시스템의 문제를 파악하고 필요한 범위부터 개선합니다.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>프로그램 유지보수</h3>
+            <p>기존 기능을 유지하면서 오류를 수정하고 업무에 맞는 개선 방향을 검토합니다.</p>
+            <ul><li>오류 분석 및 수정</li><li>기능 변경과 개선 검토</li><li>기존 코드 및 환경 점검</li></ul>
+          </article>
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">:::</span>
+            <h3>서버 · 시스템 관리</h3>
+            <p>서버와 운영 환경의 상태를 점검하고 안정적인 운영을 위한 관리 방법을 함께 찾습니다.</p>
+            <ul><li>서버 및 서비스 환경 점검</li><li>로그와 설정 확인</li><li>백업 및 운영 환경 검토</li></ul>
+          </article>
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">+–</span>
+            <h3>IT 기술 지원</h3>
+            <p>업무에 영향을 주는 시스템 문제의 원인을 파악하고 필요한 해결 방안을 안내합니다.</p>
+            <ul><li>시스템 문제 진단</li><li>장애 원인 및 대응 검토</li><li>원격 지원 가능 범위 상담</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">진행 절차</p><h2 id="process-title">문제부터 파악합니다.</h2></div>
+          <p class="section-intro">현황과 요청 사항을 먼저 확인하고, 작업 범위와 방법을 협의한 뒤 진행합니다.</p>
+        </div>
+        <div class="process-grid">
+          <article class="step"><span class="step-index">1</span><h3>상담 및 접수</h3><p>현재 환경, 증상, 필요한 지원을 확인합니다.</p></article>
+          <article class="step"><span class="step-index">2</span><h3>원인 및 범위 확인</h3><p>확인 가능한 정보를 토대로 작업 범위와 우선순위를 정리합니다.</p></article>
+          <article class="step"><span class="step-index">3</span><h3>작업 진행</h3><p>협의한 범위에 맞춰 수정, 설정, 기술 지원을 진행합니다.</p></article>
+          <article class="step"><span class="step-index">4</span><h3>결과 확인</h3><p>변경 결과를 검토하고 후속 관리가 필요한 부분을 정리합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div><p class="eyebrow">FAQ</p><h2 id="faq-title">궁금한 점이 있으신가요?</h2><p class="section-intro">구체적인 작업 가능 여부와 비용은 프로그램 및 서버 환경을 확인한 뒤 협의합니다.</p></div>
+        <div class="faq-list">
+          <details>
+            <summary>기존에 사용 중인 프로그램도 상담할 수 있나요?</summary>
+            <p>현재 사용하는 프로그램의 종류, 운영 환경, 발생한 문제를 알려주시면 유지보수 가능 범위를 함께 검토할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>유지보수 비용은 어떻게 정해지나요?</summary>
+            <p>프로그램 구조, 문제의 복잡도, 필요한 작업 범위에 따라 달라집니다. 사전 상담 후 범위와 비용을 협의하는 방식입니다.</p>
+          </details>
+          <details>
+            <summary>문의할 때 어떤 정보가 필요한가요?</summary>
+            <p>사용 중인 프로그램 또는 서버 환경, 오류 메시지나 증상, 희망하는 개선 사항을 알려주세요. 보안이 필요한 비밀번호나 접속 정보는 이메일로 보내지 않으셔도 됩니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-panel">
+        <div>
+          <p class="eyebrow">문의하기</p>
+          <h2 id="contact-title">지금 필요한 개선부터<br>시작해 보세요.</h2>
+          <p class="section-intro">프로그램 오류, 서버 운영, 기술 지원에 관한 문의를 이메일로 보내주세요.</p>
+          <div class="contact-actions"><a class="btn btn-light" href="mailto:mark.lee@decaflow.co.kr?subject=DecaFlow%20%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98%20%EB%AC%B8%EC%9D%98">이메일 문의 <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="contact-profile">
+          <div class="profile-top">
+            <div class="profile-logo"><img src="./decaflow-logo.webp" alt="DecaFlow 로고" loading="lazy" decoding="async" width="600" height="592"></div>
+            <div><h3 class="name">Mark Lee</h3><p class="role">IT SUPPORT &amp; SERVER ENGINEER</p></div>
+          </div>
+          <a class="email-link" href="mailto:mark.lee@decaflow.co.kr">mark.lee@decaflow.co.kr</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="DecaFlow 맨 위로">decaflow<span class="brand-dot" aria-hidden="true"></span></a>
+      <span>© DecaFlow. All rights reserved.</span>
+      <div class="footer-links"><a href="#services">서비스</a><a href="#contact">문의</a><a href="#top">맨 위로 ↑</a></div>
+    </div>
+  </footer>
 </body>
 </html>
