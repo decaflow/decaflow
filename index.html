@@ -43,7 +43,8 @@
     .site-header { position: sticky; top: 0; z-index: 5; background: var(--white); border-bottom: 1px solid var(--line); }
     .header-inner { min-height: 92px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px; }
     .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 25px; font-weight: 750; letter-spacing: -.065em; white-space: nowrap; }
-    .header-inner .brand { grid-column: 2; grid-row: 1; justify-self: center; font-size: 32px; }
+    .header-inner .brand { grid-column: 2; grid-row: 1; justify-self: center; min-height: 44px; }
+    .header-inner .brand img { width: 180px; height: auto; }
     .brand-dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; transform: rotate(-12deg); }
     .nav-contact { grid-column: 1; grid-row: 1; justify-self: start; white-space: nowrap; }
     .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -181,8 +182,8 @@
       main::before { width: min(108vw, 620px); opacity: .24; }
       .hero, .section { padding: clamp(16px, 3.5vw, 24px); }
       .header-inner { min-height: 68px; gap: 8px; padding-block: 7px; }
-      .header-inner .brand { min-height: 44px; font-size: 28px; }
-      .header-inner .nav-contact { padding-inline: 12px; gap: 8px; }
+      .header-inner .brand img { width: clamp(128px, 34vw, 148px); }
+      .header-inner .nav-contact { padding-inline: 10px; gap: 6px; }
       .nav-link { font-size: 13px; }
       .header-inner .btn-small { min-height: 44px; }
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 0; }
@@ -229,6 +230,7 @@
       html { scroll-padding-top: 120px; }
       .header-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; }
       .header-inner .brand { grid-column: 1 / -1; grid-row: 1; }
+      .header-inner .brand img { width: 148px; }
       .nav-contact { grid-column: 1; grid-row: 2; }
       .nav-services { grid-column: 2; grid-row: 2; }
     }
@@ -254,7 +256,7 @@
   <header class="site-header">
     <nav class="wrap header-inner" aria-label="주 메뉴">
       <a class="btn btn-dark btn-small nav-contact" href="#contact">문의하기 <span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="brand" href="#top" aria-label="DecaFlow 홈">decaflow</a>
+      <a class="brand" href="#top" aria-label="DecaFlow 홈"><img src="./decaflow-header-d.webp" alt="DecaFlow" width="560" height="106" decoding="async" fetchpriority="high"></a>
       <a class="nav-link nav-services" href="#services">서비스</a>
     </nav>
   </header>
