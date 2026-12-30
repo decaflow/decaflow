@@ -43,7 +43,7 @@
     .site-header { position: sticky; top: 0; z-index: 5; background: var(--white); border-bottom: 1px solid var(--line); }
     .header-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 25px; font-weight: 750; letter-spacing: -.065em; white-space: nowrap; }
-    .header-logo { display: block; width: 84px; height: auto; }
+    .header-inner .brand { font-size: 32px; }
     .brand-dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; transform: rotate(-12deg); }
     .nav { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 600; color: var(--muted); }
     .nav a:hover, .text-link:hover { color: var(--ink); }
@@ -177,7 +177,7 @@
         padding-block: 8px 0;
       }
       .header-inner .brand { min-height: 44px; justify-self: start; }
-      .header-logo { width: 64px; }
+      .header-inner .brand { font-size: 28px; }
       .header-inner .btn-small { min-height: 44px; grid-column: 2; grid-row: 1; }
       .nav {
         grid-column: 1 / -1;
@@ -252,7 +252,7 @@
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="DecaFlow 홈"><img class="header-logo" src="./decaflow-logo-01.webp" alt="" width="600" height="555" decoding="async"></a>
+      <a class="brand" href="#top" aria-label="DecaFlow 홈">decaflow</a>
       <nav class="nav" aria-label="주 메뉴">
         <a href="#services">서비스</a>
         <a href="#process">진행 절차</a>
