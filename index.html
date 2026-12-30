@@ -119,6 +119,33 @@
     .connector::after { content: ""; position: absolute; bottom: 1px; left: -3px; width: 5px; height: 5px; border-radius: 50%; background: #93a39b; }
     .flow-node.last { border-color: #bcd8cb; background: #f6faf8; }
     .flow-node.last .node-icon { color: var(--accent); background: var(--accent-soft); border-color: #c3ded0; }
+    /* A lightweight, sequential color pulse. The default layout remains static with reduced motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-node { --flow-delay: 0s; animation: flow-highlight 6s ease-in-out var(--flow-delay) infinite both; }
+      .flow-node:nth-of-type(2) { --flow-delay: 2s; }
+      .flow-node:nth-of-type(3) { --flow-delay: 4s; }
+      .flow-node .node-icon { animation: flow-icon-highlight 6s ease-in-out var(--flow-delay) infinite both; }
+      .connector { --connector-delay: 1.5s; animation: flow-line-highlight 6s linear var(--connector-delay) infinite both; }
+      .connector:nth-of-type(2) { --connector-delay: 3.5s; }
+      .connector::after { animation: flow-signal 6s ease-in-out var(--connector-delay) infinite both; }
+    }
+    @keyframes flow-highlight {
+      0%, 32%, 100% { background-color: #fff; border-color: var(--line); box-shadow: 0 0 0 0 rgba(31,121,95,0); }
+      7%, 25% { background-color: #e8f5ee; border-color: #65ac93; box-shadow: 0 0 0 2px rgba(31,121,95,.12); }
+    }
+    @keyframes flow-icon-highlight {
+      0%, 32%, 100% { background-color: var(--surface); border-color: var(--line); color: var(--ink); }
+      7%, 25% { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+    }
+    @keyframes flow-line-highlight {
+      0%, 12%, 100% { border-color: #cbd4d0; }
+      3%, 8% { border-color: var(--accent); }
+    }
+    @keyframes flow-signal {
+      0%, 12%, 100% { background-color: #93a39b; transform: translateY(0); }
+      1% { background-color: var(--accent); transform: translateY(-6px); }
+      8% { background-color: var(--accent); transform: translateY(0); }
+    }
     .panel-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
     .panel-foot strong { color: var(--ink); font-weight: 700; }
     .section-head { display: block; margin-bottom: 12px; }
