@@ -35,7 +35,7 @@
       word-break: keep-all;
     }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
     h1,h2,h3,p { margin: 0; }
     img { display: block; max-width: 100%; height: auto; }
     .wrap { width: min(calc(100% - 2 * var(--gutter)), var(--max)); margin-inline: auto; }
@@ -77,8 +77,7 @@
       #services, #faq { min-height: min(calc((100vw - 2 * var(--gutter) - 14px) / 2), calc((var(--max) - 14px) / 2)); align-self: stretch; }
       #faq { display: flex; }
       #faq .faq-grid { flex: 1; }
-      #faq .faq-list { flex: 1; }
-      #faq details:not([open]) summary { height: 100%; }
+      #faq .faq-list { flex: 1; grid-template-rows: repeat(3, minmax(min-content, 1fr)); }
     }
     /* Translucent, individually framed sections preserve the original watermark. */
     .hero, .section { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.32); padding: clamp(24px, 3vw, 36px); }
@@ -137,14 +136,12 @@
     .service ul { grid-column: 2; margin: 3px 0 0; padding: 4px 0 0; border-top: 1px solid var(--line); list-style: none; display: flex; flex-wrap: wrap; gap: 3px 10px; }
     .service li { display: flex; align-items: baseline; gap: 5px; font-size: 12px; line-height: 1.5; color: var(--ink); }
     .service li::before { content: "·"; font-size: 18px; color: var(--accent); line-height: 1; }
-    .faq-grid { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-    .faq-list { display: grid; gap: 8px; align-content: stretch; }
-    details { min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.8); }
-    summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; cursor: pointer; list-style: none; font-size: 15px; font-weight: 650; padding: 16px 16px; min-height: 64px; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; flex-shrink: 0; font-size: 22px; line-height: 1; color: var(--subtle); font-weight: 400; }
-    details[open] summary::after { content: "−"; color: var(--accent); }
-    details p { color: var(--muted); font-size: 14px; padding: 0 16px 16px; line-height: 1.75; }
+    .faq-grid { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    /* Always-visible answers; equal desktop rows grow when text needs extra room. */
+    .faq-item { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.8); overflow-wrap: anywhere; }
+    .faq-item h3 { font-size: 15px; font-weight: 700; line-height: 1.45; }
+    .faq-item p { color: var(--muted); font-size: 14px; line-height: 1.65; }
     .contact-panel { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 32px; padding: 32px; border: 1px solid #29332e; border-radius: 12px; color: white; background: #151d19; }
     .contact-panel .eyebrow { color: #91c6ad; }
     .contact-panel h2 { color: white; font-size: clamp(29px, 3.2vw, 41px); }
@@ -195,7 +192,7 @@
       .section-head { margin-bottom: 14px; }
       .section-intro { margin-top: 13px; }
       #services, #faq { padding: clamp(16px, 3.5vw, 24px); }
-      .faq-grid { gap: 14px; }
+      .faq-grid { gap: 12px; }
       .contact-panel { grid-template-columns: minmax(0, 1fr); padding: clamp(16px, 4vw, 24px); gap: 20px; }
       .contact-panel .section-intro { margin-top: 12px; }
       .contact-actions { margin-top: 19px; }
@@ -213,7 +210,7 @@
       .service-icon { grid-row: 1; }
       .service h3 { align-self: center; }
       .service p, .service ul { grid-column: 1 / -1; }
-      summary { padding: 12px 14px; }
+      .faq-item { padding: 12px 14px; }
       .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
       .hero-actions .btn, .contact-actions .btn { width: 100%; }
       .panel-head { padding: 12px; gap: 8px; }
@@ -335,18 +332,18 @@
       <div class="wrap faq-grid">
         <div><p class="eyebrow">FAQ</p><h2 id="faq-title">궁금한 점이 있으신가요?</h2><p class="section-intro">구체적인 작업 가능 여부와 비용은 프로그램 및 서버 환경을 확인한 뒤 협의합니다.</p></div>
         <div class="faq-list">
-          <details>
-            <summary>기존에 사용 중인 프로그램도 상담할 수 있나요?</summary>
+          <article class="faq-item">
+            <h3>기존에 사용 중인 프로그램도 상담할 수 있나요?</h3>
             <p>현재 사용하는 프로그램의 종류, 운영 환경, 발생한 문제를 알려주시면 유지보수 가능 범위를 함께 검토할 수 있습니다.</p>
-          </details>
-          <details>
-            <summary>유지보수 비용은 어떻게 정해지나요?</summary>
+          </article>
+          <article class="faq-item">
+            <h3>유지보수 비용은 어떻게 정해지나요?</h3>
             <p>프로그램 구조, 문제의 복잡도, 필요한 작업 범위에 따라 달라집니다. 사전 상담 후 범위와 비용을 협의하는 방식입니다.</p>
-          </details>
-          <details>
-            <summary>문의할 때 어떤 정보가 필요한가요?</summary>
+          </article>
+          <article class="faq-item">
+            <h3>문의할 때 어떤 정보가 필요한가요?</h3>
             <p>사용 중인 프로그램 또는 서버 환경, 오류 메시지나 증상, 희망하는 개선 사항을 알려주세요. 보안이 필요한 비밀번호나 접속 정보는 이메일로 보내지 않으셔도 됩니다.</p>
-          </details>
+          </article>
         </div>
       </div>
     </section>
