@@ -70,14 +70,12 @@
     main > section { min-width: 0; }
     main > section > .wrap { width: 100%; }
     .hero, .contact-section { grid-column: 1 / -1; }
-    /* Equal, square-like boxes share a row. Content may grow without clipping. */
+    /* Equal-height sections follow content rather than leaving empty space. */
     #services, #faq { padding: clamp(18px, 1.8vw, 24px); }
     @media (min-width: 1024px) {
-      /* Set a square minimum, not a fixed preferred height: the grid row grows with its tallest content. */
-      #services, #faq { min-height: min(calc((100vw - 2 * var(--gutter) - 14px) / 2), calc((var(--max) - 14px) / 2)); align-self: stretch; }
-      #faq { display: flex; }
-      #faq .faq-grid { flex: 1; }
-      #faq .faq-list { flex: 1; grid-template-rows: repeat(3, minmax(min-content, 1fr)); }
+      #services, #faq { display: flex; align-self: stretch; }
+      #services > .wrap, #faq .faq-grid { display: flex; flex: 1; flex-direction: column; }
+      #services .services-grid, #faq .faq-list { flex: 1; grid-template-rows: repeat(3, minmax(min-content, 1fr)); }
     }
     /* Translucent, individually framed sections preserve the original watermark. */
     .hero, .section { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.32); padding: clamp(24px, 3vw, 36px); }
@@ -96,8 +94,6 @@
     }
     .hero { overflow: hidden; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 42px; padding-block: 12px; }
-    .kicker { color: var(--accent); font-size: 13px; font-weight: 750; display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
-    .kicker::before { content: ""; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
     h1 { font-size: clamp(36px, 4.5vw, 55px); font-weight: 770; letter-spacing: -.075em; line-height: 1.16; }
     h1 span { display: block; }
     .hero-desc { margin-top: 18px; color: var(--muted); line-height: 1.85; font-size: clamp(16px, 1.6vw, 18px); max-width: 545px; }
@@ -146,22 +142,15 @@
       1% { background-color: var(--accent); transform: translateY(-6px); }
       8% { background-color: var(--accent); transform: translateY(0); }
     }
-    .panel-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
-    .panel-foot strong { color: var(--ink); font-weight: 700; }
     .section-head { display: block; margin-bottom: 12px; }
-    .section-head .section-intro, .faq-grid .section-intro { margin-top: 6px; line-height: 1.65; }
-    .section-head .eyebrow, .faq-grid .eyebrow { margin-bottom: 6px; }
     #services h2, #faq h2 { font-size: clamp(27px, 2.7vw, 34px); }
-    .eyebrow { color: var(--accent); font-size: 13px; font-weight: 750; letter-spacing: -.01em; margin-bottom: 10px; }
     h2 { font-size: clamp(29px, 3.5vw, 40px); font-weight: 750; letter-spacing: -.065em; line-height: 1.23; }
-    .section-intro { font-size: 15px; color: var(--muted); line-height: 1.8; }
     .services-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .service { min-width: 0; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(180deg,#fff,#fafbfa); }
+    .service { min-width: 0; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; align-items: center; align-content: center; padding: 14px 12px; border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(180deg,#fff,#fafbfa); }
     .service-icon { grid-column: 1; grid-row: 1 / 3; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; font: 700 14px ui-monospace, Consolas, monospace; color: var(--accent); background: white; }
     .service h3 { grid-column: 2; font-size: 19px; font-weight: 750; letter-spacing: -.035em; line-height: 1.3; }
-    .service p { grid-column: 2; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .service ul { grid-column: 2; margin: 3px 0 0; padding: 4px 0 0; border-top: 1px solid var(--line); list-style: none; display: flex; flex-wrap: wrap; gap: 3px 10px; }
-    .service li { display: flex; align-items: baseline; gap: 5px; font-size: 12px; line-height: 1.5; color: var(--ink); }
+    .service ul { grid-column: 2; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 3px 10px; }
+    .service li { display: flex; align-items: baseline; gap: 5px; font-size: 13px; line-height: 1.5; color: var(--muted); }
     .service li::before { content: "·"; font-size: 18px; color: var(--accent); line-height: 1; }
     .faq-grid { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -169,10 +158,8 @@
     .faq-item { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.8); overflow-wrap: anywhere; }
     .faq-item h3 { font-size: 15px; font-weight: 700; line-height: 1.45; }
     .faq-item p { color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .contact-panel { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 32px; padding: 32px; border: 1px solid #29332e; border-radius: 12px; color: white; background: #151d19; }
-    .contact-panel .eyebrow { color: #91c6ad; }
+    .contact-panel { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: 32px; padding: 26px 32px; border: 1px solid #29332e; border-radius: 12px; color: white; background: #151d19; }
     .contact-panel h2 { color: white; font-size: clamp(29px, 3.2vw, 41px); }
-    .contact-panel .section-intro { color: #c1cdc6; margin-top: 16px; }
     .contact-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
     .contact-actions .btn-light { border-color: white; }
     #copy-inquiry { font-family: inherit; background: transparent; color: white; border-color: #788f80; cursor: pointer; }
@@ -224,11 +211,9 @@
       .hero-actions { margin-top: 18px; }
       .visual { max-width: 500px; width: 100%; margin-inline: auto; padding: clamp(12px, 3.5vw, 21px); }
       .section-head { margin-bottom: 14px; }
-      .section-intro { margin-top: 13px; }
       #services, #faq { padding: clamp(16px, 3.5vw, 24px); }
       .faq-grid { gap: 12px; }
       .contact-panel { grid-template-columns: minmax(0, 1fr); padding: clamp(16px, 4vw, 24px); gap: 20px; }
-      .contact-panel .section-intro { margin-top: 12px; }
       .contact-actions { margin-top: 19px; }
       .contact-profile { padding: clamp(14px, 3vw, 20px); }
       .profile-top > div:last-child { min-width: 0; }
@@ -238,12 +223,11 @@
       .footer-links a { display: inline-flex; min-height: 44px; align-items: center; }
     }
     @media (max-width: 480px) {
-      .kicker { margin-bottom: 12px; }
       h2 { font-size: clamp(27px, 7vw, 34px); }
       .service { padding: 12px; }
       .service-icon { grid-row: 1; }
       .service h3 { align-self: center; }
-      .service p, .service ul { grid-column: 1 / -1; }
+      .service ul { grid-column: 1 / -1; }
       .faq-item { padding: 12px 14px; }
       .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
       .hero-actions .btn, .contact-actions .btn { width: 100%; }
@@ -295,9 +279,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker">프로그램 유지보수 · 서버 관리</p>
-          <h1 id="hero-title"><span>시스템은 안정적으로.</span><span>비즈니스는 앞으로.</span></h1>
-          <p class="hero-desc">기존 프로그램에서 발생하는 오류부터 서버 운영 문제까지. 복잡한 IT 문제를 정리하고, 필요한 개선을 함께 찾아갑니다.</p>
+          <h1 id="hero-title"><span>프로그램 유지보수</span><span>서버 관리</span></h1>
+          <p class="hero-desc">오류 진단부터 안정적인 운영까지.</p>
           <div class="hero-actions">
             <a class="btn btn-dark" href="#contact">유지보수 문의 <span class="arrow" aria-hidden="true">↗</span></a>
             <a class="btn btn-light" href="#services">서비스 살펴보기 <span aria-hidden="true">↓</span></a>
@@ -324,7 +307,6 @@
                 <div class="node-copy"><strong>운영 환경</strong><small>변경 확인 · 지속 관리</small></div>
                 <span class="node-tag">검증</span>
               </div>
-              <div class="panel-foot"><span>DecaFlow</span><strong>문제 파악 → 해결 → 확인</strong></div>
             </div>
           </div>
         </div>
@@ -336,27 +318,23 @@
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">서비스</p><h2 id="services-title">필요한 기술 지원을, 한곳에서.</h2></div>
-          <p class="section-intro">새로 개발하는 것만이 답은 아닙니다. 현재 운영 중인 프로그램과 시스템의 문제를 파악하고 필요한 범위부터 개선합니다.</p>
+          <h2 id="services-title">주요 서비스</h2>
         </div>
         <div class="services-grid">
           <article class="service">
             <span class="service-icon" aria-hidden="true">&lt;/&gt;</span>
             <h3>프로그램 유지보수</h3>
-            <p>기존 기능을 유지하면서 오류를 수정하고 업무에 맞는 개선 방향을 검토합니다.</p>
-            <ul><li>오류 분석 및 수정</li><li>기능 변경과 개선 검토</li><li>기존 코드 및 환경 점검</li></ul>
+            <ul><li>오류 분석·수정</li><li>기능 개선 검토</li><li>코드·환경 점검</li></ul>
           </article>
           <article class="service">
             <span class="service-icon" aria-hidden="true">:::</span>
             <h3>서버 · 시스템 관리</h3>
-            <p>서버와 운영 환경의 상태를 점검하고 안정적인 운영을 위한 관리 방법을 함께 찾습니다.</p>
-            <ul><li>서버 및 서비스 환경 점검</li><li>로그와 설정 확인</li><li>백업 및 운영 환경 검토</li></ul>
+            <ul><li>서버 환경 점검</li><li>로그·설정 확인</li><li>백업·운영 검토</li></ul>
           </article>
           <article class="service">
             <span class="service-icon" aria-hidden="true">+–</span>
             <h3>IT 기술 지원</h3>
-            <p>업무에 영향을 주는 시스템 문제의 원인을 파악하고 필요한 해결 방안을 안내합니다.</p>
-            <ul><li>시스템 문제 진단</li><li>장애 원인 및 대응 검토</li><li>원격 지원 가능 범위 상담</li></ul>
+            <ul><li>시스템 진단</li><li>장애 대응 검토</li><li>원격 지원 상담</li></ul>
           </article>
         </div>
       </div>
@@ -364,19 +342,19 @@
 
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
-        <div><p class="eyebrow">FAQ</p><h2 id="faq-title">궁금한 점이 있으신가요?</h2><p class="section-intro">구체적인 작업 가능 여부와 비용은 프로그램 및 서버 환경을 확인한 뒤 협의합니다.</p></div>
+        <h2 id="faq-title">자주 묻는 질문</h2>
         <div class="faq-list">
           <article class="faq-item">
-            <h3>기존에 사용 중인 프로그램도 상담할 수 있나요?</h3>
-            <p>현재 사용하는 프로그램의 종류, 운영 환경, 발생한 문제를 알려주시면 유지보수 가능 범위를 함께 검토할 수 있습니다.</p>
+            <h3>기존 프로그램도 상담 가능한가요?</h3>
+            <p>프로그램과 운영 환경, 발생한 문제를 확인해 지원 범위를 검토합니다.</p>
           </article>
           <article class="faq-item">
             <h3>유지보수 비용은 어떻게 정해지나요?</h3>
-            <p>프로그램 구조, 문제의 복잡도, 필요한 작업 범위에 따라 달라집니다. 사전 상담 후 범위와 비용을 협의하는 방식입니다.</p>
+            <p>문제의 복잡도와 작업 범위에 따라 상담 후 협의합니다.</p>
           </article>
           <article class="faq-item">
-            <h3>문의할 때 어떤 정보가 필요한가요?</h3>
-            <p>사용 중인 프로그램 또는 서버 환경, 오류 메시지나 증상, 희망하는 개선 사항을 알려주세요. 보안이 필요한 비밀번호나 접속 정보는 이메일로 보내지 않으셔도 됩니다.</p>
+            <h3>문의할 때 필요한 정보는?</h3>
+            <p>프로그램명, 운영 환경, 오류·증상, 개선 사항을 알려주세요. 비밀번호·접속 정보는 보내지 마세요.</p>
           </article>
         </div>
       </div>
@@ -385,9 +363,7 @@
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-panel">
         <div>
-          <p class="eyebrow">문의하기</p>
-          <h2 id="contact-title">지금 필요한 개선부터<br>시작해 보세요.</h2>
-          <p class="section-intro">프로그램 오류, 서버 운영, 기술 지원에 관한 문의를 이메일로 보내주세요.</p>
+          <h2 id="contact-title">유지보수 문의</h2>
           <div class="contact-actions">
             <a class="btn btn-light" id="email-inquiry" href="mailto:mark.lee@decaflow.co.kr?subject=DecaFlow%20%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98%20%EB%AC%B8%EC%9D%98&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A1.%20%EC%82%AC%EC%9A%A9%20%EC%A4%91%EC%9D%B8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EC%9D%B4%EB%A6%84%20%EB%98%90%EB%8A%94%20%EC%A2%85%EB%A5%98%3A%20%0D%0A2.%20%EC%9A%B4%EC%98%81%20%ED%99%98%EA%B2%BD%28%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%2C%20%EC%84%9C%EB%B2%84%20%EB%93%B1%29%3A%20%0D%0A3.%20%EC%98%A4%EB%A5%98%20%EB%A9%94%EC%8B%9C%EC%A7%80%EB%82%98%20%EC%A6%9D%EC%83%81%3A%20%0D%0A4.%20%ED%9D%AC%EB%A7%9D%ED%95%98%EB%8A%94%20%EA%B0%9C%EC%84%A0%20%EC%82%AC%ED%95%AD%3A%20%0D%0A%0D%0A%E2%80%BB%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%EB%82%98%20%EC%A0%91%EC%86%8D%20%EC%A0%95%EB%B3%B4%EB%8A%94%20%EC%A0%81%EC%A7%80%20%EB%A7%88%EC%84%B8%EC%9A%94.">이메일 문의 <span class="arrow" aria-hidden="true">↗</span></a>
             <button type="button" class="btn" id="copy-inquiry" hidden>문의 양식 복사</button>
